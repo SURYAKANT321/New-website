@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News App</title>
+    <link rel="stylesheet" href="stylejs.css">
+    <link rel="shortcut icon" href="1212.png" type="image/x-icon">
+</head>
+<body>
+    <nav>
+        <div class="main-nav container flex">
+            <a href="#" onclick="reload()" class="company-logo">
+                <img src="1212.png" alt="company logo">
+            </a>
+            <div class="nav-links">
+                <ul class="flex">
+                    <li class="hover-link nav-item" id="ipl" onclick="onNavItemClick('ipl')">IPL</li>
+
+                    <li class="hover-link nav-item" id="finance" onclick="onNavItemClick('finance')">Finance</li>
+
+                    <li class="hover-link nav-item" id="politics" onclick="onNavItemClick('politics')">Politics</li>
+                </ul>
+            </div>
+            <div class="search-bar flex">
+                <input id="search-text" type="text" class="news-input" placeholder="e.g. Science">
+                <button id="search-button" class="search-button">Search</button>
+            </div>
+        </div>
+    </nav>
+
+
+    <main>
+        <div class="cards-container container flex" id="cards-container">
+            <div class="card">
+                <div class="card-header">
+                    <img src="data:image/png;base64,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" alt="news-img" id="news-img">
+                </div>
+                <div class="card-content">
+                    <h3 id="news-title">This is the Title</h3>
+                    <h6 class="news-source" id="news-source">End Gadget 26/08/2023</h6>
+                    <p class="news-desc" id="news-desc">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Perferendis distinctio, architecto at dicta sapiente ut nihil labore placeat incidunt veritatis.</p>
+                </div>
+            </div>
+      
+        </div>
+    </main>
+    <template id="template-news-card">
+        <div class="card">
+                <div class="card-header">
+                    <img src="data:image/png;base64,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" alt="news-img" id="news-img">
+                </div>
+                <div class="card-content">
+                    <h3 id="news-title">This is the Title</h3>
+                    <h6 class="news-source" id="news-source">End Gadget 26/08/2023</h6>
+                    <p class="news-desc" id="news-desc">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Perferendis distinctio, architecto at dicta sapiente ut nihil labore placeat incidunt veritatis.</p>
+                </div>
+            </div>
+    </template>
+
+
+    <script src="mini.js"></script>
+</body>
+</html>
